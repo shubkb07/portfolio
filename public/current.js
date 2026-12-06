@@ -18,6 +18,61 @@
   try {
     paused ||= localStorage.getItem("current-motion") === "paused";
   } catch {}
+  function canvasField(canvas) {
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+    let gradient;
+    return (width, height, clock, mx, my, progress) => {
+      const ratio = Math.min(1.25, 1600 / width);
+      const w = Math.round(width * ratio),
+        h = Math.round(height * ratio);
+      if (w !== canvas.width || h !== canvas.height || !gradient) {
+        canvas.width = w;
+        canvas.height = h;
+        gradient = context.createLinearGradient(0, 0, w, 0);
+        gradient.addColorStop(0, "#986aff");
+        gradient.addColorStop(0.38, "#79ebff");
+        gradient.addColorStop(0.7, "#726cff");
+        gradient.addColorStop(1, "#df76ff");
+      }
+      context.clearRect(0, 0, w, h);
+      context.strokeStyle = gradient;
+      context.globalCompositeOperation = "lighter";
+      context.globalAlpha = 0.44;
+      context.lineWidth = 1;
+      const count = w < 700 ? 52 : 94;
+      for (let row = 0; row < count; row++) {
+        const depth = row / count;
+        context.beginPath();
+        for (let i = 0; i <= 128; i++) {
+          const u = i / 128;
+          const delta = u * 2 - 1 - mx;
+          const wave =
+            0.22 *
+              Math.sin(
+                u * 5.8 +
+                  depth * 2.55 -
+                  0.85 +
+                  0.58 * Math.sin(clock * 0.82) +
+                  mx * 0.42,
+              ) +
+            0.115 * Math.sin(u * 10 - depth * 2.2 + clock * 0.56) +
+            0.065 * Math.sin(depth * 4 + u * 4) +
+            0.08 * (depth - 0.5) +
+            0.18 * my * Math.exp(-4 * delta * delta);
+          context.lineTo(u * w, h * (0.45 - wave + 0.14 * progress));
+        }
+        context.stroke();
+      }
+    };
+  }
+  function fallback() {
+    const canvas = document.createElement("canvas");
+    field.querySelector("canvas").replaceWith(canvas);
+    draw = canvasField(canvas);
+    if (draw) field.dataset.live = "canvas";
+    else delete field.dataset.live;
+  }
   function render(now) {
     if (paused || !visible || document.hidden) return;
     if (now - last >= 32) {
@@ -40,6 +95,7 @@
   }
   async function sync() {
     root.toggleAttribute("data-paused", paused);
+    root.toggleAttribute("data-moving", !paused);
     document.documentElement.toggleAttribute("data-still", paused);
     if (!field) return;
     button.hidden = false;
@@ -47,15 +103,27 @@
     cancelAnimationFrame(frame);
     if (!visible || paused || document.hidden) return;
     frame = requestAnimationFrame(render);
-    if (!started && !navigator.connection?.saveData) {
-      started = true;
-      try {
-        const engine = await import("/current-field.mjs");
-        draw = engine.createField(field.querySelector("canvas"));
-        field.dataset.live = "";
-      } catch {
-        /* The poster remains interactive without WebGL. */
-      }
+    if (started) return;
+    started = true;
+    const canvas = field.querySelector("canvas");
+    if (
+      navigator.connection?.saveData ||
+      !canvas.getContext("webgl2", {
+        alpha: true,
+        antialias: true,
+        powerPreference: "low-power",
+      })
+    ) {
+      fallback();
+      return;
+    }
+    try {
+      const engine = await import("/current-field.mjs");
+      draw = engine.createField(canvas);
+      field.dataset.live = "webgl";
+      canvas.addEventListener("webglcontextlost", fallback, { once: true });
+    } catch {
+      fallback();
     }
   }
   button?.addEventListener("click", () => {
@@ -81,7 +149,9 @@
       if (paused || e.pointerType === "touch") return;
       tx = (2 * e.clientX) / innerWidth - 1;
       ty = 1 - (2 * e.clientY) / innerHeight;
-      const a = e.target.closest(".art");
+      const a =
+        e.target.closest(".card")?.querySelector(".art") ||
+        e.target.closest(".art");
       if (a) {
         const r = a.getBoundingClientRect();
         a.style.setProperty(
@@ -96,18 +166,32 @@
     },
     { passive: true },
   );
+  root.querySelectorAll(".art").forEach((art) => {
+    (art.closest(".card") || art).addEventListener("pointerleave", () => {
+      art.style.removeProperty("--rx");
+      art.style.removeProperty("--ry");
+    });
+  });
   const moving = [
     ...root.querySelectorAll(
       ".art,.bio,.job,.stories .entry,.sub-panel,.contact-finale,.inside .entry,.journal-list a,.inside h2,.inside .page-title,.inside .contact-box,.inside .download-box",
     ),
   ];
+  const intro = root.querySelector(".intro");
+  const hero = root.querySelector(".hero");
   const progressBar = root.querySelector(".reading-progress");
   let scheduled = false;
   function scrollScene() {
     scheduled = false;
     if (paused) return;
     const height = innerHeight;
-    const positions = moving.map((el) => el.getBoundingClientRect());
+    const positions = moving.map((el) =>
+      (el.closest(".card") || el).getBoundingClientRect(),
+    );
+    if (intro) {
+      const progress = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+      intro.style.setProperty("--travel", progress);
+    }
     progressBar.style.transform =
       "scaleX(" +
       Math.min(
@@ -175,11 +259,55 @@
       anchor.pathname.startsWith("/admin/")
     )
       return;
-    if ("onpageswap" in window && "onpagereveal" in window) return;
+
     event.preventDefault();
-    root.classList.add("depart");
-    setTimeout(() => location.assign(anchor.href), 340);
+    if (document.querySelector(".page-lift")) return;
+    const panel = document.createElement("div");
+    panel.className = "page-lift";
+    panel.setAttribute("aria-hidden", "true");
+    const name = anchor.pathname.split("/").filter(Boolean).pop() || "Home";
+    panel.textContent = name.replaceAll("-", " ");
+    document.body.append(panel);
+    const offset = scrollY;
+    const viewport = document.createElement("div");
+    viewport.className = "depart";
+    const parent = root.parentNode;
+    const spacer = document.createElement("div");
+    spacer.style.height = root.offsetHeight + "px";
+    parent.insertBefore(spacer, root);
+    document.body.append(viewport);
+    viewport.append(root);
+    root.style.marginTop = -offset + "px";
+    const restore = () => {
+      if (!viewport.isConnected) return;
+      root.style.marginTop = "";
+      spacer.replaceWith(root);
+      viewport.remove();
+      panel.remove();
+    };
+    addEventListener("pageshow", restore, { once: true });
+    setTimeout(() => location.assign(anchor.href), 490);
+    setTimeout(() => {
+      if (viewport.isConnected) restore();
+    }, 4500);
   });
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) {
+          target.classList.remove("in-frame");
+          continue;
+        }
+        target.classList.add("in-frame");
+      }
+    },
+    { threshold: 0.04 },
+  );
+  root
+    .querySelectorAll(
+      ".heading,.card-text,.job,.stories .entry,.sub-panel,.article>p,.article>h2,.inside .entry,.journal-list a,.contact-box,.footlinks,.footer-inner",
+    )
+    .forEach((el) => reveal.observe(el));
   queueScroll();
   const menu = root.querySelector(".menu");
   document.addEventListener("keydown", (e) => {

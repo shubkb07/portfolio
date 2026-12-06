@@ -9,3 +9,4 @@ dist/
 coverage/
 
 /public/current-field.mjs
+.env

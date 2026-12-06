@@ -1,3 +1,4 @@
+import { build } from "esbuild";
 import { rss } from "../lib/feeds.mjs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -12,7 +13,7 @@ const d = publicData(await sample());
 await mkdir("dist", { recursive: true });
 await cp("public", "dist", { recursive: true });
 await cp("data/art", "dist/art", { recursive: true });
-for (const path of [...routes(d), "/admin/"]) {
+for (const path of routes(d)) {
   const dir = "dist" + path;
   await mkdir(dir, { recursive: true });
   await writeFile(
@@ -66,3 +67,21 @@ await writeFile(
 );
 
 await writeFile("dist/feed.xml", rss(d, "https://shubkb.me"));
+
+await mkdir("dist/admin", { recursive: true });
+await writeFile(
+  "dist/admin/index.html",
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio preview</title><link rel="stylesheet" href="/desk.css"></head><body><div id="studio"></div><script src="/admin/demo.js"></script></body></html>`,
+);
+await build({
+  stdin: {
+    contents: `import React from "react";import {createRoot} from "react-dom/client";import Studio from "./components/Studio";const data=JSON.parse(localStorage.getItem("studio-demo")||"null")||${JSON.stringify(d)};createRoot(document.getElementById("studio")).render(<Studio demo who={{login:"Preview"}} initial={{data}} providers={[]}/>);`,
+    loader: "jsx",
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  jsx: "automatic",
+  define: { "process.env.NODE_ENV": '"production"', "process.env": "{}" },
+  minify: true,
+  outfile: "dist/admin/demo.js",
+});

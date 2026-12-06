@@ -41,8 +41,8 @@ export function createField(canvas) {
  void main(){
  float t=position.x,v=position.y;
  float x=t*2.24-1.12;
- float y=.11+.44*sin(5.8*t+v*2.55-.85+.3*sin(clock*.5)+mx*.22)+.23*sin(t*10.-v*2.2+clock*.23)+.13*sin(v*4.+t*4.)+.16*(v-.5);
- y+=.23*my*exp(-4.*(x-mx)*(x-mx))-.28*progress;
+ float y=.11+.44*sin(5.8*t+v*2.55-.85+.58*sin(clock*.82)+mx*.42)+.23*sin(t*10.-v*2.2+clock*.56)+.13*sin(v*4.+t*4.)+.16*(v-.5);
+ y+=.36*my*exp(-4.*(x-mx)*(x-mx))-.28*progress;
  tint=vec3(.29+.52*pow(abs(sin(v*5.+t*3.)),2.),.32+.62*pow(abs(sin(t*3.2+.25)),4.),1.);
  gl_Position=vec4(x,y,0.,1.);
  }`,
