@@ -1,0 +1,182 @@
+{
+  "name": "Shubham Kumar Bansal",
+  "location": "Baddi, India",
+  "languages": ["English", "Hindi"],
+  "contact": {
+    "email": "kumarbansal.shubham07@gmail.com",
+    "github": "https://github.com/shubkb07",
+    "linkedin": "https://www.linkedin.com/in/shubhamkumarbansal",
+    "wordpress": "https://profiles.wordpress.org/shub07/"
+  },
+  "education": [
+    {
+      "title": "B.E. Computer Science",
+      "specialization": "Mobile Computing",
+      "institution": "Chandigarh University"
+    },
+    {
+      "title": "High School",
+      "institution": "D.A.V. Senior Public School, Surajpur"
+    }
+  ],
+  "experience": [
+    {
+      "company": "rtCamp",
+      "role": "Software Developer",
+      "period": "July 2023 – August 2024",
+      "highlights": [
+        "Built data migration scripts and GA4 reporting in Looker Studio for Cox Automotive.",
+        "Improved WordPress plugins for client and internal sites.",
+        "Led development of version 1.3 of the Trust.txt plugin."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Movie Library",
+      "description": "A WordPress plugin and custom theme for a movie catalogue.",
+      "tags": ["WordPress", "PHP"]
+    },
+    {
+      "title": "F-Moji",
+      "description": "Led a team building a photo-to-emoji engine with a PHP and Python backend.",
+      "tags": ["PHP", "Python", "JavaScript"],
+      "url": "https://github.com/shubkb07/fmoji"
+    },
+    {
+      "title": "PHP Face Recognition Library",
+      "description": "A compact PHP library with a JavaScript interface for face recognition demos.",
+      "tags": ["PHP", "JavaScript"]
+    },
+    {
+      "title": "Headless PHP Static Site",
+      "description": "An experiment in serving static pages from a PHP JSON backend.",
+      "tags": ["PHP", "JavaScript"]
+    },
+    {
+      "title": "WebAuthn Login",
+      "description": "A WordPress plugin that supports passwordless sign-in using WebAuthn.",
+      "tags": ["WordPress", "WebAuthn"],
+      "url": "https://github.com/shubkb07/wp-webauth-login"
+    },
+    {
+      "title": "TicTacToe CLI",
+      "description": "A terminal game in C with human and computer opponents.",
+      "tags": ["C"]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Programming Fundamentals",
+      "issuer": "Duke University",
+      "date": "2020-09-29",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Duke%20University-Programmung%20Fundamentals-29sep2020-18h-1c.pdf"
+    },
+    {
+      "title": "Build Wireframes and Low-Fidelity Prototypes",
+      "issuer": "Google",
+      "date": "2022-03-01",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Build%20Wireframes%20and%20Low-Fidelity%20Prototypes-01mar2022-22h-1c.pdf"
+    },
+    {
+      "title": "Conduct UX Research and Test Early Concepts",
+      "issuer": "Google",
+      "date": "2022-03-18",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Conduct%20UX%20Research%20and%20Test%20Early%20Concepts-18mar2022-24h-1c.pdf"
+    },
+    {
+      "title": "Crash Course on Python",
+      "issuer": "Google",
+      "date": "2020-10-08",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Crash%20Course%20on%20Python-08oct2020-28h-1c.pdf"
+    },
+    {
+      "title": "Create High-Fidelity Designs and Prototypes in Figma",
+      "issuer": "Google",
+      "date": "2022-03-21",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Create%20High-Fidelity%20Designs%20and%20Prototypes%20in%20Figma-21mar2022-39h-2c.pdf"
+    },
+    {
+      "title": "Design a User Experience for Social Good & Prepare for Jobs",
+      "issuer": "Google",
+      "date": "2022-03-24",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Design%20a%20User%20Experience%20for%20Social%20Good%20_%20Prepare%20for%20Jobs-24mar2022-55h-3c.pdf"
+    },
+    {
+      "title": "Foundations of User Experience (UX) Design",
+      "issuer": "Google",
+      "date": "2022-02-27",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Foundations%20of%20User%20Experience%20(UX)%20Design-27feb2022-18h-1c.pdf"
+    },
+    {
+      "title": "Google UX Design Professional Certificate",
+      "issuer": "Google",
+      "date": "2022-03-24",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Google%20UX%20Design%20Professional%20Certificate-24mar2022-216h-12aco7c-14tc.pdf"
+    },
+    {
+      "title": "Responsive Web Design in Adobe XD",
+      "issuer": "Google",
+      "date": "2022-03-23",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Responsive%20Web%20Design%20in%20Adobe%20XD-23mar2022-42h-2c.pdf"
+    },
+    {
+      "title": "Start the UX Design Process: Empathize, Define, and Ideate",
+      "issuer": "Google",
+      "date": "2022-03-01",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Google-Start%20the%20UX%20Design%20Process%20Empathize%2C%20Define%2C%20and%20Ideate-01mar2022-33h-2c.pdf"
+    },
+    {
+      "title": "Cybersecurity Compliance Framework & System Administration",
+      "issuer": "IBM",
+      "date": "2020-10-12",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-IBM-Cybersecurity%20Compliance%20Framework%20_%20System%20Administration-12oct2020-16h-1c.pdf"
+    },
+    {
+      "title": "R Programming",
+      "issuer": "Johns Hopkins University",
+      "date": "2021-12-07",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-Johns%20Hopkins%20University-R%20Programming-07dec2021-57h-3c.pdf"
+    },
+    {
+      "title": "Front-End Web UI Frameworks and Tools Bootstrap 4",
+      "issuer": "HKUST",
+      "date": "2022-02-28",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-The%20Hong%20Kong%20University%20of%20Science%20and%20Technology-Front-End%20Web%20UI%20Frameworks%20and%20Tools%20Bootstrap%204-28feb2022-31h-2c.pdf"
+    },
+    {
+      "title": "Linux for Developers",
+      "issuer": "The Linux Foundation",
+      "date": "2020-09-29",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Coursera-The%20Linux%20Foundation-Linux%20for%20Developers-29sep2020-19h-1c.pdf"
+    },
+    {
+      "title": "Certificate of Completion",
+      "issuer": "Web Development Training",
+      "url": "https://raw.githubusercontent.com/shubkb07/shubkb07.github.io/master/Certificates/Web%20Development%20Training%20-%20Certificate%20of%20Completion.pdf"
+    }
+  ],
+  "skills": {
+    "languages": ["JavaScript", "PHP", "Python", "HTML5", "C", "C++"],
+    "frameworks": ["React", "Next.js", "Nuxt.js", "Bootstrap", "Tailwind CSS"],
+    "platforms": ["WordPress", "WooCommerce"],
+    "databases": ["MySQL", "MongoDB", "PostgreSQL"],
+    "tools": ["Git", "Figma", "Linux", "Docker"]
+  },
+  "achievements": [
+    "WordPress Core contributor",
+    "2,431 points on HackerRank across problem-solving, algorithms and programming languages"
+  ],
+  "zerux": {
+    "title": "ZeruxJS & ZyroJS",
+    "description": "A modular Node.js framework and a standalone library for reactive interfaces. ZeruxJS handles routing, plugins, services and workers. ZyroJS supplies reactivity, DOM rendering and network clients.",
+    "status": "In development",
+    "url": "https://github.com/zeruxjs/zeruxjs",
+    "docs": "https://zeruxjs.shubkb.me/"
+  },
+  "sources": [
+    "https://shubkb.me/",
+    "https://github.com/shubkb07/shubkb07.github.io/blob/master/index.html",
+    "https://github.com/zeruxjs/zeruxjs/blob/master/README.md"
+  ]
+}

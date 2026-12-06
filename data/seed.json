@@ -1,0 +1,168 @@
+{
+  "profile": {
+    "name": "Shubham Kumar Bansal",
+    "role": "Full-stack developer",
+    "intro": "I build fast web applications, thoughtful developer tools, and the infrastructure that keeps them running.",
+    "about": "I’m a full-stack developer based in Baddi, India. My work spans React interfaces, Node.js services, WordPress publishing and the infrastructure behind them. I care about how a product feels to use and how well it holds up in production.",
+    "location": "Baddi, India",
+    "email": "kumarbansal.shubham07@gmail.com",
+    "github": "https://github.com/shubkb07",
+    "linkedin": "https://www.linkedin.com/in/shubhamkumarbansal"
+  },
+  "seo": {
+    "title": "Shubham Kumar Bansal | Full-stack Developer",
+    "description": "Selected projects, engineering notes and résumé of Shubham Kumar Bansal, a full-stack developer working across Next.js, Node.js and WordPress."
+  },
+  "projects": [
+    {
+      "slug": "quiphire",
+      "title": "QuipHire",
+      "company": "Technopixar",
+      "category": "Marketplace",
+      "description": "A full-stack equipment hire marketplace, from booking to payment.",
+      "stack": ["Next.js", "Express", "PostgreSQL"],
+      "url": "https://quiphire.com.au",
+      "body": [
+        "Built the original monorepo, containerised the services with Docker and configured linting and CI/CD for staging and production.",
+        "Delivered Phase One backend and authentication, Stripe payments, Redis caching and BullMQ jobs. Added security headers, nonces, input sanitisation and output escaping.",
+        "Built a WordPress publishing integration for blog posts, pages and help content, with login handoff between platforms."
+      ],
+      "art": "/art/quiphire.webp"
+    },
+    {
+      "slug": "neuro-ai",
+      "title": "Neuro AI",
+      "company": "Technopixar",
+      "category": "E-commerce",
+      "description": "A faster WordPress storefront for BrainCo products in Australia.",
+      "stack": ["WordPress", "Gutenberg", "PHP"],
+      "url": "https://neuro-ai.com.au",
+      "body": [
+        "Replaced an Elementor implementation with a custom theme, plugin and Gutenberg blocks built to WordPress Coding Standards.",
+        "Optimised the homepage video and images. Reported page load time dropped from 7–8 seconds to 2–3 seconds."
+      ],
+      "art": "/art/neuro-ai.webp"
+    },
+    {
+      "slug": "zeruxjs",
+      "title": "ZeruxJS",
+      "company": "Personal",
+      "category": "Open source",
+      "description": "A Node.js framework and library ecosystem for full-stack applications.",
+      "stack": ["Node.js", "TypeScript", "ZyroJS"],
+      "url": "https://github.com/zeruxjs/zeruxjs",
+      "body": [
+        "In development. ZeruxJS brings together ideas from Next.js, Nuxt and Nest, with packages in the ZyroJS library ecosystem.",
+        "Explore the framework repository and package documentation to follow its development."
+      ],
+      "art": "/art/zeruxjs.webp"
+    },
+    {
+      "slug": "employee-portal",
+      "title": "Employee Portal",
+      "company": "Technopixar",
+      "category": "Internal platform",
+      "description": "A lightweight employee portal with passkeys and offline access.",
+      "stack": ["PHP", "PWA", "WebAuthn"],
+      "url": "",
+      "body": [
+        "Designed and built the full-stack PHP portal with PWA support, prefetching and passkey login.",
+        "Cache and code optimisation improved speed by a reported 35–40% over the previous portal."
+      ],
+      "art": "/art/employee-portal.webp"
+    },
+    {
+      "slug": "quiphire-app",
+      "title": "QuipHire Mobile",
+      "company": "Technopixar",
+      "category": "Mobile app",
+      "description": "The equipment hire experience on mobile for hirers and vendors.",
+      "stack": ["Expo", "React Native", "Stripe"],
+      "url": "",
+      "body": [
+        "Built the Expo and React Native application with attention to performance, secure authentication and responsive navigation.",
+        "Implemented paginated marketplace views and separate hirer and vendor workflows."
+      ],
+      "art": "/art/quiphire-app.webp"
+    },
+    {
+      "slug": "invoice-n-recover",
+      "title": "Invoice-N-Recover",
+      "company": "Technopixar",
+      "category": "Finance platform",
+      "description": "Deployment automation and workflows for Australian businesses.",
+      "stack": ["CI/CD", "RCTI", "Debt collection"],
+      "url": "https://invoicenrecover.au",
+      "body": [
+        "Worked on CI/CD, recipient-created tax invoices and debt collection features."
+      ],
+      "art": "/art/invoice-n-recover.webp"
+    },
+    {
+      "slug": "portfolio",
+      "title": "Developer Portfolio",
+      "company": "Personal",
+      "category": "Portfolio",
+      "description": "This publishing platform, résumé and project archive.",
+      "stack": ["Next.js", "PostgreSQL", "Redis"],
+      "url": "",
+      "body": [
+        "Built the server-rendered Next.js portfolio with a block editor, multiple themes, technical case studies and configurable SEO. PostgreSQL owns the content and Redis caches public reads.",
+        "Added a streaming AI assistant and read-only MCP search over published content. The backend reserves a configurable budget before a paid request.",
+        "Designed the SMTP newsletter around a transactional outbox and confirmed subscriptions. Résumés and full CVs render from the same portfolio data in three layouts, with versioned PDFs stored in RustFS."
+      ],
+      "art": "/art/portfolio.webp"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "rebuilding-neuro-ai",
+      "title": "Rebuilding a storefront with Gutenberg",
+      "summary": "What changed when Neuro AI moved from Elementor to custom blocks.",
+      "date": "2026-12-05",
+      "status": "published",
+      "tag": "WordPress",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Neuro AI sells BrainCo products in Australia. The rebuild moved its storefront from Elementor to a custom WordPress theme and plugin."
+        },
+        {
+          "type": "heading",
+          "text": "Start with the heaviest assets"
+        },
+        {
+          "type": "paragraph",
+          "text": "The homepage video and images were part of the performance work. Reducing their weight alongside the template changes brought the reported load time down from 7–8 seconds to 2–3 seconds."
+        },
+        {
+          "type": "heading",
+          "text": "Keep publishing familiar"
+        },
+        {
+          "type": "paragraph",
+          "text": "Custom Gutenberg blocks gave the team a native editing workflow. The theme and plugin followed WordPress Coding Standards."
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Technopixar",
+      "role": "Software Developer",
+      "period": "June 2026 – Present",
+      "highlights": [
+        "Building full-stack web and mobile applications, publishing tools and deployment infrastructure.",
+        "Delivered the employee portal, Neuro AI storefront rebuild and QuipHire Phase One platform."
+      ]
+    }
+  ],
+  "pageCopy": {
+    "heroLabel": "Developer portfolio",
+    "selectedTitle": "Selected work",
+    "archiveTitle": "Project archive.",
+    "archiveIntro": "Client platforms, open-source tools and personal builds.",
+    "blogTitle": "Blog",
+    "blogIntro": "Notes on building, shipping and improving software."
+  }
+}
